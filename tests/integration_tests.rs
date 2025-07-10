@@ -11,7 +11,6 @@ static ALPHABET: &[char] = &[
 
 #[test]
 fn test_valid_reverse_cipher() {
-    // let plaintexts: Vec<String> = vec![];
     for _ in 0..10 {
         let plaintext: String = rng()
         .sample_iter(&Alphanumeric)
@@ -26,7 +25,6 @@ fn test_valid_reverse_cipher() {
 
 #[test]
 fn test_valid_cesear_cipher() {
-    // let plaintexts: Vec<String> = vec![];
     for _ in 0..10 {
         let key = rng().random_range(1..25);
         let cipher_object = Cesear::new(key as usize, ALPHABET.to_vec());
@@ -35,15 +33,16 @@ fn test_valid_cesear_cipher() {
         .take(30)
         .map(char::from)
         .collect();
+        //setting to uppercase for comparison with return value
+        let plaintext = plaintext.to_uppercase();
         let ciphertext = Cesear::encrypt(&cipher_object, plaintext.clone());
         let second_plaintext = Cesear::decrypt(&cipher_object, ciphertext);
-        assert_eq!(second_plaintext, plaintext.to_uppercase());
+        assert_eq!(second_plaintext, plaintext);
     }
 }
 
 #[test]
 fn test_valid_columnar_transposition_cipher() {
-    // let plaintexts: Vec<String> = vec![];
     for _ in 0..10 {
         let key = rng().random_range(1..25);
         let cipher_object = ColumnarTransposition::new(key as usize);
@@ -54,6 +53,6 @@ fn test_valid_columnar_transposition_cipher() {
         .collect();
         let ciphertext = ColumnarTransposition::encrypt(&cipher_object, plaintext.clone());
         let second_plaintext = ColumnarTransposition::decrypt(&cipher_object, ciphertext);
-        assert_eq!(second_plaintext.trim_end(), plaintext);
+        assert_eq!(second_plaintext, plaintext);
     }
 }

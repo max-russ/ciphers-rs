@@ -113,12 +113,14 @@ pub mod columnar_transposition {
                 key_columns[working_row][row_index] = data.pop().expect("need a char");
                 row_index += 1;
             }
-            for i in (0..column_width).rev() { //need to go backwards because pushes put first cell first
+            //need to go backwards because pushes put first cell first
+            for i in (0..column_width).rev() {
                 for j in (0..self.key).rev() {
                     plaintext.push(key_columns[j][i])
                 }
             }
-            return plaintext.to_string()
+            //trim padded whitespace at end
+            return plaintext.trim_end().to_string()
         }
     }
 }
