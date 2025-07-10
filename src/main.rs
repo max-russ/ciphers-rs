@@ -19,7 +19,9 @@ fn main() {
     println!("{c}");
     let c = ColumnarTransposition::encrypt(&ColumnarTransposition::new(3), "foobarbaz".to_string());
     println!("{c}");
-    let c = ColumnarTransposition::encrypt(&ColumnarTransposition::new(5), "foobarbaz".to_string());
+    let c = ColumnarTransposition::encrypt(&ColumnarTransposition::new(8), "Common sense is not so common.".to_string());
+    println!("{c}");
+    let c = ColumnarTransposition::decrypt(&ColumnarTransposition::new(8), c);
     println!("{c}");
 }
 

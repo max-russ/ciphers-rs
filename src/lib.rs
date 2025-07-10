@@ -69,13 +69,16 @@ pub mod columnar_transposition {
             }
         }
 
-        pub fn encrypt(&self, mut plaintext: String) -> String {
+        pub fn encrypt(&self, mut data: String) -> String {
             let mut ciphertext: String = String::new();
             let mut key_columns: Vec<Vec<char>>= vec![];
-            while plaintext.len() != 0 {
+            while data.len() % self.key != 0 { //pad out to key size
+                data.push(' ');
+            }
+            while data.len() != 0 {
                 let mut key_box: Vec<char> = vec![];
                 while key_box.len() != self.key {
-                    key_box.push(plaintext.pop().expect("Need a char"));
+                    key_box.push(data.pop().expect("Need a char"));
                 }
                 key_columns.push(key_box);
             }
@@ -86,6 +89,36 @@ pub mod columnar_transposition {
 
             }
             return ciphertext.to_string()
+        }
+
+        pub fn decrypt(&self, mut data: String) -> String {
+            let mut plaintext: String = String::new();
+            let mut key_columns: Vec<Vec<char>>=Vec::with_capacity(self.key);
+            let mut column_width = 1;
+            while data.len() - (column_width * self.key) > 0 {
+                column_width += 1
+            }
+            for _ in 0..self.key {
+                let key_box: Vec<char> = vec!['A'; column_width];
+                key_columns.push(key_box);
+            }
+            let mut working_row = 0;
+            let mut row_index = 0;
+            while working_row < self.key {
+                if row_index == column_width {
+                    working_row += 1;
+                    row_index = 0;
+                    continue
+                }
+                key_columns[working_row][row_index] = data.pop().expect("need a char");
+                row_index += 1;
+            }
+            for i in (0..column_width).rev() { //need to go backwards because pushes put first cell first
+                for j in (0..self.key).rev() {
+                    plaintext.push(key_columns[j][i])
+                }
+            }
+            return plaintext.to_string()
         }
     }
 }
