@@ -124,3 +124,17 @@ pub mod columnar_transposition {
         }
     }
 }
+// pub mod affine {
+//     pub struct Affine {
+//         key_A: usize,
+//         key_B: usize,
+//         alphabet: Vec<char>,
+//     }
+//
+//     impl Affine {
+//         pub fn encrypt(&self, mut data: String) -> String {
+//             let mut ciphertext: String = String::new();
+//             return ciphertext.to_string();
+//         }
+//     }
+// }
