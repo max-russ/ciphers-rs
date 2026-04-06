@@ -7,7 +7,7 @@ pub mod reverse {
             for c in plaintext.chars().rev() {
                 ciphertext.push(c);
             }
-            return ciphertext.to_string();
+            ciphertext.to_string()
         }
     }
 }
@@ -20,8 +20,8 @@ pub mod cesear {
     impl Cesear {
         pub fn new(key: usize, alphabet: Vec<char>) -> Cesear {
             Cesear {
-                key: key,
-                alphabet: alphabet,
+                key,
+                alphabet,
             }
         }
 
@@ -34,9 +34,13 @@ pub mod cesear {
                         index = i;
                     }
                 }
-                ciphertext.push(self.alphabet[(index + self.key) % self.alphabet.len()]);
+                if self.alphabet.contains(&c)  {
+                    ciphertext.push(self.alphabet[(index + self.key) % self.alphabet.len()]);
+                } else {
+                    ciphertext.push(c)
+                }
             }
-            return ciphertext.to_string();
+            ciphertext.to_string()
         }
         pub fn decrypt(&self, plaintext: String) -> String {
             let mut ciphertext: String = String::new();
@@ -47,13 +51,17 @@ pub mod cesear {
                         index = i;
                     }
                 }
-                let subtract = index as i32 - self.key as i32;
-                if subtract < 0 {
-                    index += 26;
+                if self.alphabet.contains(&c)  {
+                    let subtract = index as i32 - self.key as i32;
+                    if subtract < 0 {
+                        index += 26;
+                    }
+                    ciphertext.push(self.alphabet[(index - self.key) % self.alphabet.len()]);
+                } else {
+                    ciphertext.push(c)
                 }
-                ciphertext.push(self.alphabet[(index - self.key) % self.alphabet.len()]);
             }
-            return ciphertext.to_string();
+            ciphertext.to_string()
         }
     }
 }
@@ -65,7 +73,7 @@ pub mod columnar_transposition {
     impl ColumnarTransposition {
         pub fn new(key: usize) -> ColumnarTransposition {
             ColumnarTransposition {
-                key: key,
+                key,
             }
         }
 
@@ -75,7 +83,7 @@ pub mod columnar_transposition {
             while data.len() % self.key != 0 { //pad out to key size
                 data.push(' ');
             }
-            while data.len() != 0 {
+            while !data.is_empty() {
                 let mut key_box: Vec<char> = vec![];
                 while key_box.len() != self.key {
                     key_box.push(data.pop().expect("Need a char"));
@@ -88,7 +96,7 @@ pub mod columnar_transposition {
                 }
 
             }
-            return ciphertext.to_string()
+            ciphertext.to_string()
         }
 
         pub fn decrypt(&self, mut data: String) -> String {
@@ -120,7 +128,7 @@ pub mod columnar_transposition {
                 }
             }
             //trim padded whitespace at end
-            return plaintext.trim_end().to_string()
+            plaintext.trim_end().to_string()
         }
     }
 }

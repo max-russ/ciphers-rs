@@ -1,4 +1,4 @@
-use std::fs;
+// use std::fs;
 use clap::Parser;
 use clap::Subcommand;
 // use ciphers_rs::reverse::Reverse;
@@ -10,10 +10,10 @@ static ALPHABET: &[char] = &[
     'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
 ];
 
-fn read_file(path: &str) -> String {
-    let contents = fs::read_to_string(path).expect("Unable to read {path}");
-    return contents
-}
+// fn read_file(path: &str) -> String {
+//     let contents = fs::read_to_string(path).expect("Unable to read {path}");
+//     return contents
+// }
 
 #[derive(Parser)]
 #[command(version, about)]
@@ -47,12 +47,11 @@ fn main() {
 
 fn cesear(action: String, key: usize, alphabet: Vec<char>, input: String) -> String{
     let cesear = Cesear::new(key, alphabet);
-    let c = match action.as_str() {
+    match action.as_str() {
         "encrypt" => Cesear::encrypt(&cesear, input.to_string()),
         "decrypt" => Cesear::decrypt(&cesear, input.to_string()),
         _ => "help".to_string(),
-    };
-    return c
+    }
 }
 
 
